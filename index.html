@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ProSteel Customs website</title>
-<meta name="claude:search" content="A one-page website for a trailer repair, fabrication and parts shop. Visitors read about services, see recent work and reviews, browse parts categories and brands, and request a quote or call. A white header with the logo, a moved-shop notice, a mobile service band, a dark photo hero with a quote request card beside the headline, then white and dark bands with a red accent, like a local service business landing page.">
+<meta name="claude:search" content="A one-page website for a trailer repair, fabrication and parts shop. Visitors read about services, see recent work and reviews, browse parts categories and brands, and request a quote or call. A white header with the logo, a moved-shop notice, a mobile service band with a truck photo, an about section, a dark photo hero with a quote request card beside the headline, then white and dark bands with a red accent, like a local service business landing page.">
 <meta name="description" content="ProSteel Customs: trailer repair, custom fabrication and welding, and trailer parts in American Fork, Utah, plus mobile trailer repair. Brakes, bearings, axles, electrical, tires. Call 801-901-6726.">
 <!-- ============ EDIT ME: settings for the live site ============
   FORM_ENDPOINT: paste a form service URL (for example Formspree) so quote requests are emailed to the shop.
@@ -60,7 +60,13 @@ header .btn{min-height:46px;padding:0 16px}
 .mlist{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:10px;font-weight:500}
 .mlist li{display:flex;gap:10px;align-items:center}.mlist svg{color:#ff6b6b}
 .mobile .ctas{display:flex;flex-wrap:wrap;gap:12px}.mobile .ghost{color:#fff}
-.mart svg{width:100%;height:auto;display:block}
+.mart{margin:0}.mart img{width:100%;height:auto;border-radius:14px;display:block;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.ab{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center}
+@media(max-width:820px){.ab{grid-template-columns:minmax(0,1fr)}}
+.ph-photo{margin:0}.ph-box{aspect-ratio:1/1;max-width:460px;border:2px dashed var(--line);border-radius:14px;background:var(--alt);display:grid;place-content:center;justify-items:center;gap:12px;color:var(--mute);text-align:center;padding:20px;font-weight:600}
+.ph-box svg{width:64px;height:64px}
+.ph-photo figcaption{margin-top:10px;color:var(--mute);font-size:15px}
+.ablist{list-style:none;padding:0;margin:0;display:grid;gap:10px}.ablist li{display:flex;gap:10px;align-items:flex-start}.ablist svg{color:var(--red);margin-top:4px}
 /* hero */
 .hero{position:relative;color:#fff;overflow:hidden;background:#16202c;padding-block:clamp(40px,6vw,96px)}
 .hero .bg,.hero .bg svg,.hero .bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -129,8 +135,8 @@ header .btn{min-height:46px;padding:0 16px}
 .parts .lead,.parts .note{color:#b8c0c8}
 .pg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;margin-top:20px}
 @media(max-width:820px){.pg{grid-template-columns:minmax(0,1fr)}}
-.cats{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
-.cats li{background:var(--steel2);border:1px solid #2f3740;border-radius:8px;padding:14px 16px;font-weight:600;display:flex;gap:10px;align-items:center}
+.cats{list-style:none;padding:0;margin:0;display:grid;gap:4px;font-size:18px}
+.cats li{font-weight:600;display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #2a3440}.cats li:last-child{border-bottom:0}
 .cats li svg{color:var(--red)}
 .brands{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
 .brands a{display:flex;align-items:center;justify-content:center;min-height:96px;background:#fff;border-radius:8px;padding:12px 16px}
@@ -195,7 +201,7 @@ footer a{color:#cfd5db}
  <div class="wrap">
   <a class="logo" href="#top"><img src="images/logo.jpg" alt="ProSteel Customs, mobile trailer repair and fabrication" width="358" height="185"></a>
   <nav aria-label="Main">
-   <a href="#top" class="on">Home</a><a href="#services">Services</a><a href="#mobile">Mobile service</a><a href="#work">Our work</a><a href="#reviews">Reviews</a><a href="#parts">Parts</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+   <a href="#top" class="on">Home</a><a href="#services">Services</a><a href="#mobile">Mobile service</a><a href="#work">Our work</a><a href="#about">About</a><a href="#parts">Parts</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
   </nav>
   <div class="hbtns">
    <a class="btn line" href="tel:+18019016726"><svg class="i"><use href="#phone"/></svg>(801) 901-6726</a>
@@ -270,9 +276,7 @@ footer a{color:#cfd5db}
     <a class="btn ghost" href="#quote" data-svc="Mobile service (come to me)">Request online</a>
    </div>
   </div>
-  <div class="mart" aria-hidden="true">
-   <svg viewBox="0 0 420 260"><rect width="420" height="260" rx="16" fill="#1c2733"/><path d="M0 200 H420 V260 H0Z" fill="#141c26"/><g><rect x="40" y="110" width="150" height="70" rx="8" fill="#fff"/><path d="M190 125 h40 l30 30 v25 h-70z" fill="#fff"/><path d="M200 132 h26 l20 22 h-46z" fill="#9fb3c8"/><rect x="40" y="140" width="150" height="10" fill="#b5121b"/><circle cx="85" cy="188" r="17" fill="#0b0f14"/><circle cx="85" cy="188" r="7" fill="#9aa6b2"/><circle cx="225" cy="188" r="17" fill="#0b0f14"/><circle cx="225" cy="188" r="7" fill="#9aa6b2"/></g><path d="M262 172 h18" stroke="#9aa6b2" stroke-width="5"/><g><rect x="280" y="150" width="110" height="26" rx="3" fill="#5d6873"/><rect x="280" y="150" width="110" height="5" fill="#8a96a2"/><circle cx="335" cy="188" r="16" fill="#0b0f14"/><circle cx="335" cy="188" r="6" fill="#9aa6b2"/></g><path d="M335 30 c-19 0 -33 14 -33 32 c0 24 33 72 33 72 s33 -48 33 -72 c0 -18 -14 -32 -33 -32z" fill="#b5121b"/><circle cx="335" cy="62" r="12" fill="#fff"/></svg>
-  </div>
+  <figure class="mart"><img src="images/mobile-truck.jpg" alt="ProSteel Customs mobile trailer repair service truck" width="596" height="335" loading="lazy"></figure>
  </div>
 </section>
 
@@ -295,6 +299,28 @@ footer a{color:#cfd5db}
    <div class="galnav"><button type="button" id="prev" aria-label="Previous photo">‹</button><button type="button" id="next" aria-label="Next photo">›</button></div>
   </div>
   <div class="gal" id="gal" tabindex="0" aria-label="Photo gallery"></div>
+ </div>
+</section>
+
+<section class="band" id="about">
+ <div class="wrap ab">
+  <figure class="ph-photo">
+   <div class="ph-box"><svg><use href="#user"/></svg><span>Photo of Donny or the team goes here</span></div>
+   <figcaption>Donny, owner of ProSteel Customs</figcaption>
+  </figure>
+  <div>
+   <h2>About ProSteel Customs</h2>
+   <p class="lead">We love trailers. Since 2016, our team has kept Utah trailers on the road with fast, careful work on everything from routine maintenance and electrical repairs to custom fabrication.</p>
+   <p>Our goal is simple: get your trailer back on the road safe and ready to meet state rules and pass inspection. We pair hands-on experience with precise craftsmanship, honest pricing and quick turnaround.</p>
+   <h3>The ProSteel way</h3>
+   <ul class="ablist">
+    <li><svg class="i"><use href="#check"/></svg>Full-service shop: brakes, bearings, axles, electrical and tires, all in house</li>
+    <li><svg class="i"><use href="#check"/></svg>Custom welding and modifications built to fit your needs</li>
+    <li><svg class="i"><use href="#check"/></svg>Same or next day service when possible</li>
+    <li><svg class="i"><use href="#check"/></svg>Mobile repair when you can't bring the trailer to us</li>
+    <li><svg class="i"><use href="#check"/></svg>Serving American Fork, Lehi and communities across Utah County</li>
+   </ul>
+  </div>
  </div>
 </section>
 
