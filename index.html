@@ -124,7 +124,8 @@ header .btn{min-height:46px;padding:0 16px}
 .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
 
 /* reviews */
-.revs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-top:28px}
+.revs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;margin-top:28px}
+.revmore{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:26px}.revmore .wr{font-weight:600;color:var(--ink)}
 .rev{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px}
 .rev p{margin:8px 0 12px;color:var(--ink)}
 .rev cite{font-style:normal;font-weight:600;color:var(--mute)}
@@ -327,10 +328,13 @@ footer a{color:#cfd5db}
 <section class="band alt" id="reviews">
  <div class="wrap">
   <div class="row">
-   <div><h2>Trailer owners trust us</h2><p class="lead" style="margin:0"><span class="stars">★★★★★</span> Every review on our site is 5 stars on Google.</p></div>
-   <a class="btn ghost" href="https://search.google.com/local/writereview?placeid=ChIJRT71tk9_TYcRgB8RL-zvWfk">Leave us a Google review</a>
+   <div><h2>Trailer owners trust us</h2><p class="lead" style="margin:0"><span class="stars">★★★★★</span> 5-star rated on Google.</p></div>
   </div>
   <div class="revs" id="revs"></div>
+  <div class="revmore">
+   <a class="btn red" href="https://www.google.com/maps/place/?q=place_id:ChIJRT71tk9_TYcRgB8RL-zvWfk">View more reviews on Google <span aria-hidden="true">→</span></a>
+   <a class="wr" href="https://search.google.com/local/writereview?placeid=ChIJRT71tk9_TYcRgB8RL-zvWfk">Leave us a review</a>
+  </div>
   <p class="note">Review summaries. Before launch, replace each with the customer's exact words from Google.</p>
  </div>
 </section>
@@ -429,9 +433,7 @@ const revs=[
  ['Mark Black','Has had several of his trailers serviced here and bought parts and tires. Praises the fair prices.'],
  ['Brittani Wilson','Brought in their dump trailer and calls the service honest and high quality.'],
  ['Alan Kahler','Was passing through and needed urgent hitch work. They fit him in within days and let him park his camper on site.'],
- ['Ken McHenry','Had electrical problems fixed and bearings repacked, and plans to come back.'],
- ['Tony G','Brake service, bearing repack and a frame repair with a new stabilizer jack, all at a reasonable price.'],
- ['Cindy Yeates','Came in for maintenance, then a lighting repair, and felt treated like a valued customer.']];
+ ['Tony G','Brake service, bearing repack and a frame repair with a new stabilizer jack, all at a reasonable price.']];
 document.getElementById('revs').innerHTML=revs.map(([n,t])=>`<div class="rev"><span class="stars" aria-label="5 stars">★★★★★</span><p>${t}</p><cite>${n} · Google review</cite></div>`).join('');
 
 const cats=['Braking systems','Suspension components','Lighting','Couplers','Wheel assemblies'];
